@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><%= job.title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container narrow">
+    <h2><%= job.title %></h2>
+    <p class="meta"><%= job.location %> • <%= job.jobType %> <% if (job.isRemote) { %> • Remote <% } %></p>
+    <% if (job.deadline) { %><p>Deadline: <%= job.deadline.toDateString() %></p><% } %>
+    <h3>Description</h3>
+    <p><%= job.description %></p>
+    <h3>Requirements</h3>
+    <p><%= job.requirements %></p>
+    <p>Posted by: <%= job.postedBy ? job.postedBy.name : 'Employer' %></p>
+
+    <% if (!currentUser) { %>
+      <p><a href="/login">Login</a> to apply</p>
+    <% } else if (currentUser.role === 'seeker') { %>
+      <form method="post" action="/applications/apply/<%= job._id %>">
+        <label>Cover Letter<textarea name="coverLetter" rows="6"></textarea></label>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+    <% } else { %>
+      <p>Employers cannot apply for jobs.</p>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Edit Job</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container narrow">
+    <h2>Edit Job</h2>
+    <form method="post" action="/jobs/edit/<%= job._id %>" class="form">
+      <label>Title<input name="title" value="<%= job.title %>" required></label>
+      <label>Description<textarea name="description" required><%= job.description %></textarea></label>
+      <label>Requirements<textarea name="requirements"><%= job.requirements %></textarea></label>
+      <label>Location<input name="location" value="<%= job.location %>"></label>
+      <label>Job Type
+        <select name="jobType">
+          <option value="Full-time" <%= job.jobType==='Full-time'?'selected':''%>>Full-time</option>
+          <option value="Part-time" <%= job.jobType==='Part-time'?'selected':''%>>Part-time</option>
+          <option value="Contract" <%= job.jobType==='Contract'?'selected':''%>>Contract</option>
+          <option value="Internship" <%= job.jobType==='Internship'?'selected':''%>>Internship</option>
+          <option value="Temporary" <%= job.jobType==='Temporary'?'selected':''%>>Temporary</option>
+        </select>
+      </label>
+      <label>Remote<input type="checkbox" name="isRemote" <%= job.isRemote ? 'checked' : '' %>></label>
+      <label>Application Deadline<input type="date" name="deadline" value="<%= job.deadline ? job.deadline.toISOString().substr(0,10) : '' %>"></label>
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

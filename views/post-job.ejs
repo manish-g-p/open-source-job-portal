@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Post Job</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container narrow">
+    <h2>Post a Job</h2>
+    <form method="post" action="/jobs/add" class="form">
+      <label>Title<input name="title" required></label>
+      <label>Description<textarea name="description" required></textarea></label>
+      <label>Requirements<textarea name="requirements"></textarea></label>
+      <label>Location<input name="location"></label>
+      <label>Job Type
+        <select name="jobType">
+          <option>Full-time</option>
+          <option>Part-time</option>
+          <option>Contract</option>
+          <option>Internship</option>
+          <option>Temporary</option>
+        </select>
+      </label>
+      <label>Remote<input type="checkbox" name="isRemote"></label>
+      <label>Application Deadline<input type="date" name="deadline"></label>
+      <button class="btn" type="submit">Post Job</button>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

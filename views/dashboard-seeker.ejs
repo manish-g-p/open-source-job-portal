@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seeker Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container">
+    <h2>Available Jobs</h2>
+    <p>Browse and apply. View your applications from the Applications page.</p>
+    <div class="jobs-grid">
+      <% jobs.forEach(job => { %>
+        <div class="job-card">
+          <h3><a href="/jobs/view/<%= job._id %>"><%= job.title %></a></h3>
+          <p class="meta"><%= job.location %> • <%= job.jobType %></p>
+          <a class="btn small" href="/jobs/view/<%= job._id %>">Details</a>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

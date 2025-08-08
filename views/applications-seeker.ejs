@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Applications</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container">
+    <h2>Your Applications</h2>
+    <% if (apps.length === 0) { %><p>No applications yet.</p><% } %>
+    <ul class="applications-list">
+    <% apps.forEach(a => { %>
+      <li>
+        <strong><a href="/jobs/view/<%= a.job._id %>"><%= a.job.title %></a></strong>
+        <p>Status: <%= a.status %> • Applied: <%= new Date(a.appliedAt).toLocaleDateString() %></p>
+        <p><%= a.coverLetter ? a.coverLetter.substring(0,200) : '' %></p>
+      </li>
+    <% }) %>
+    </ul>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

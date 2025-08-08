@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/">Job Portal</a>
+    <nav class="nav">
+      <a href="/jobs">Jobs</a>
+      <% if (!currentUser) { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } else { %>
+        <% if (currentUser.role === 'seeker') { %>
+          <a href="/jobs/seeker-dashboard">Seeker Dashboard</a>
+        <% } else { %>
+          <a href="/jobs/employer-dashboard">Employer Dashboard</a>
+        <% } %>
+        <a href="/profile">Profile</a>
+        <a href="/logout">Logout</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

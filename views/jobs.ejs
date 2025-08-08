@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jobs</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container">
+    <h2>Job Listings</h2>
+    <form class="search" method="get" action="/jobs">
+      <input name="q" value="<%= q %>" placeholder="Keyword (title, skills, requirements)">
+      <input name="location" value="<%= location %>" placeholder="Location">
+      <select name="jobType">
+        <option value="">Any type</option>
+        <option value="Full-time" <%= jobType==='Full-time'?'selected':''%>>Full-time</option>
+        <option value="Part-time" <%= jobType==='Part-time'?'selected':''%>>Part-time</option>
+        <option value="Contract" <%= jobType==='Contract'?'selected':''%>>Contract</option>
+        <option value="Internship" <%= jobType==='Internship'?'selected':''%>>Internship</option>
+        <option value="Temporary" <%= jobType==='Temporary'?'selected':''%>>Temporary</option>
+      </select>
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <% if (jobs.length === 0) { %>
+      <p>No jobs found.</p>
+    <% } %>
+
+    <div class="jobs-grid">
+      <% jobs.forEach(job => { %>
+        <div class="job-card <%= job.isRemote ? 'remote' : '' %>">
+          <h3><a href="/jobs/view/<%= job._id %>"><%= job.title %></a></h3>
+          <p class="meta"><%= job.location %> • <%= job.jobType %> <% if (job.isRemote) { %> • Remote <% } %></p>
+          <p><%= job.description ? job.description.substring(0, 140) + (job.description.length>140?'...':'') : '' %></p>
+          <p class="meta">Posted by: <%= job.postedBy ? job.postedBy.name : 'Employer' %></p>
+          <a class="btn small" href="/jobs/view/<%= job._id %>">Details</a>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>

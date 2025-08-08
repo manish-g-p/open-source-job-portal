@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head><body>
+  <%- include('partials/header') %>
+  <main class="container">
+    <h2>Your Jobs</h2>
+    <a class="btn" href="/jobs/post">Post New Job</a>
+    <a class="btn" href="/applications/employer">View Applications</a>
+    <div class="jobs-grid">
+      <% jobs.forEach(job => { %>
+        <div class="job-card">
+          <h3><%= job.title %></h3>
+          <p class="meta"><%= job.location %> • <%= job.jobType %> <% if (job.isRemote) { %> • Remote <% } %></p>
+          <form method="post" action="/jobs/delete/<%= job._id %>" onsubmit="return confirm('Delete this job?');" style="display:inline">
+            <button class="btn small" type="submit">Delete</button>
+          </form>
+          <a class="btn small" href="/jobs/edit/<%= job._id %>">Edit</a>
+          <form method="post" action="/jobs/mark-filled/<%= job._id %>" style="display:inline">
+            <button class="btn small" type="submit"><%= job.isFilled ? 'Unmark Filled' : 'Mark Filled' %></button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body></html>
